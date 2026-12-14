@@ -1,0 +1,238 @@
+{
+    "info":  {
+                 "name":  "TaskFlow | CRUD Testleri",
+                 "description":  "Sıralı çalıştırın. Test kaydı oluşturulur, güncellenir, silinir.",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://127.0.0.1:3001"
+                     },
+                     {
+                         "key":  "taskId",
+                         "value":  "__not_created__"
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "01 | Görev oluştur",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/tasks",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"title\": \"Postman test görevi\",\n  \"description\": \"CRUD test koleksiyonu tarafından oluşturulan geçici görev.\",\n  \"assignee\": \"Test ekibi\",\n  \"project\": \"TaskFlow\",\n  \"priority\": \"high\",\n  \"status\": \"pending\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.collectionVariables.set(\"taskId\", \"__not_created__\");"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "prerequest"
+                                   },
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027201 Created\u0027, () =\u003e pm.response.to.have.status(201));",
+                                                                   "pm.test(\u0027Görev oluşturuldu\u0027, () =\u003e { const t=pm.response.json(); pm.expect(t.title).to.eql(\u0027Postman test görevi\u0027); pm.expect(t.id).to.be.a(\u0027string\u0027); pm.collectionVariables.set(\u0027taskId\u0027, t.id); });"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "02 | Görevleri listele",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/tasks"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027200 OK\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "pm.test(\u0027Yeni görev listede\u0027, () =\u003e pm.expect(pm.response.json().some(t=\u003et.id===pm.collectionVariables.get(\u0027taskId\u0027))).to.eql(true));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "03 | Görev detayı",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/tasks/{{taskId}}"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027200 OK\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "pm.test(\u0027Kimlik eşleşiyor\u0027, () =\u003e pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\u0027taskId\u0027)));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "04 | Görevi güncelle",
+                     "request":  {
+                                     "method":  "PUT",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/tasks/{{taskId}}",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"title\": \"Postman test görevi\",\n  \"description\": \"CRUD test koleksiyonu tarafından oluşturulan geçici görev.\",\n  \"assignee\": \"Test ekibi\",\n  \"project\": \"TaskFlow\",\n  \"priority\": \"high\",\n  \"status\": \"completed\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027200 OK\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "pm.test(\u0027Durum güncellendi\u0027, () =\u003e pm.expect(pm.response.json().status).to.eql(\u0027completed\u0027));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "05 | Görevi sil",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/tasks/{{taskId}}"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027204 No Content\u0027, () =\u003e pm.response.to.have.status(204));",
+                                                                   "pm.test(\u0027Yanıt boş\u0027, () =\u003e pm.expect(pm.response.text()).to.eql(\u0027\u0027));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "06 | Silme kontrolü",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/tasks/{{taskId}}"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027404 Not Found\u0027, () =\u003e pm.response.to.have.status(404));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "07 | Geçersiz veri",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/tasks",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"title\": \"\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027400 Bad Request\u0027, () =\u003e pm.response.to.have.status(400));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "08 | Sistem özeti",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/reports/summary"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027200 OK\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "pm.test(\u0027Durum toplamları tutarlı\u0027, () =\u003e {const r=pm.response.json();pm.expect(r.completed+r.pending+r.in_progress).to.eql(r.total);});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 }
+             ]
+}

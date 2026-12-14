@@ -1,0 +1,35 @@
+[
+  {
+    "id": "TF-001",
+    "title": "Backend proje yapısını oluştur",
+    "description": "Express routing ve middleware klasörlerini hazırla.",
+    "assignee": "Musa",
+    "project": "TaskFlow",
+    "priority": "high",
+    "status": "completed",
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-02T09:00:00.000Z"
+  },
+  {
+    "id": "TF-002",
+    "title": "API uçlarını geliştir",
+    "description": "Görev CRUD işlemlerini tamamla.",
+    "assignee": "Fatih",
+    "project": "TaskFlow",
+    "priority": "high",
+    "status": "in_progress",
+    "createdAt": "2026-12-03T09:00:00.000Z",
+    "updatedAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "TF-003",
+    "title": "Mobil formu test et",
+    "description": "Giriş formunun doğrulamasını kontrol et.",
+    "assignee": "Elif",
+    "project": "Mobil",
+    "priority": "medium",
+    "status": "pending",
+    "createdAt": "2026-12-04T09:00:00.000Z",
+    "updatedAt": "2026-12-04T09:00:00.000Z"
+  }
+]
